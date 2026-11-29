@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phenix julkalender</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+        --nordic-red: #a61c28;
+        --nordic-red-bright: #c92a35;
+        --nordic-red-soft: rgba(166, 28, 40, 0.16);
+        --nordic-pine: #1b4d3e;
+        --nordic-gold: #bd9348;
+        --nordic-ink: #22303c;
+        --nordic-slate: #566878;
+        --glass-front: rgba(255, 255, 255, 0.82);
+        --glass-back: rgba(255, 252, 249, 0.94);
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: 'Montserrat', sans-serif;
+        color: var(--nordic-ink);
+        overflow-x: hidden;
+        position: relative;
+        /* Magical snowy white Nordic sky infused with cozy crimson & candlelight warmth */
+        background:
+            radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 70%),
+            radial-gradient(circle at 12% 16%, rgba(201, 42, 53, 0.14) 0%, rgba(201, 42, 53, 0) 42%),
+            radial-gradient(circle at 88% 18%, rgba(201, 42, 53, 0.13) 0%, rgba(201, 42, 53, 0) 42%),
+            radial-gradient(circle at 50% 24%, rgba(255, 232, 182, 0.36) 0%, rgba(255, 232, 182, 0) 50%),
+            radial-gradient(ellipse 95% 45% at 50% 100%, rgba(255, 238, 228, 0.78) 0%, rgba(244, 248, 252, 0) 75%),
+            linear-gradient(180deg, #dbe6f0 0%, #eef3f8 30%, #f8f9fb 64%, #fdf8f5 100%);
+        background-attachment: fixed;
+    }
+
+    /* Soft Festive Bokeh (Warm Gold & Subtle Cranberry Glow) */
+    .nordic-backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .bokeh {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(3px);
+        animation: gentleFloat 12s ease-in-out infinite alternate;
+    }
+    .bokeh-gold-1 {
+        width: 230px; height: 230px; top: 10%; left: 7%;
+        background: radial-gradient(circle, rgba(255, 238, 195, 0.72) 0%, rgba(255, 224, 165, 0.18) 55%, rgba(255, 255, 255, 0) 75%);
+        animation-duration: 14s;
+    }
+    .bokeh-red-1 {
+        width: 200px; height: 200px; top: 14%; right: 8%;
+        background: radial-gradient(circle, rgba(208, 56, 68, 0.24) 0%, rgba(208, 56, 68, 0.08) 55%, rgba(255, 255, 255, 0) 75%);
+        animation-duration: 13s; animation-delay: -3s;
+    }
+    .bokeh-red-2 {
+        width: 260px; height: 260px; bottom: 18%; left: 10%;
+        background: radial-gradient(circle, rgba(196, 44, 58, 0.18) 0%, rgba(255, 225, 190, 0.14) 52%, rgba(255, 255, 255, 0) 76%);
+        animation-duration: 16s; animation-delay: -5s;
+    }
+    .bokeh-gold-2 {
+        width: 210px; height: 210px; bottom: 22%; right: 14%;
+        background: radial-gradient(circle, rgba(255, 236, 192, 0.72) 0%, rgba(255, 224, 165, 0.2) 52%, rgba(255, 255, 255, 0) 75%);
+        animation-duration: 11s; animation-delay: -2s;
+    }
+
+    @keyframes gentleFloat {
+        0%   { transform: translateY(0px) scale(1); opacity: 0.6; }
+        100% { transform: translateY(-22px) scale(1.08); opacity: 0.92; }
+    }
+
+    /* Top Festive Nordic Red Baubles & Frosted Evergreen Garland */
+    .top-garland {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 165px;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .bauble-sway {
+        transform-box: fill-box;
+        transform-origin: top center;
+        animation: baubleSwing 5.5s ease-in-out infinite alternate;
+    }
+    .bauble-sway-alt {
+        transform-box: fill-box;
+        transform-origin: top center;
+        animation: baubleSwing 6.4s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes baubleSwing {
+        0%   { transform: rotate(-2.2deg); }
+        100% { transform: rotate(2.2deg); }
+    }
+
+    /* Bottom Snowy Landscape: Frosted Pines, Red Ornaments & Falu-Red Nordic Stuga */
+    .nordic-landscape {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 38vh;
+        min-height: 235px;
+        max-height: 375px;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .twinkle {
+        animation: starTwinkle 3.8s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+    .twinkle-delay-1 { animation-delay: -1.1s; animation-duration: 4.4s; }
+    .twinkle-delay-2 { animation-delay: -2.4s; animation-duration: 3.3s; }
+    .twinkle-delay-3 { animation-delay: -0.6s; animation-duration: 5.1s; }
+
+    @keyframes starTwinkle {
+        0%, 100% { opacity: 0.35; transform: scale(0.85); }
+        50%      { opacity: 1; transform: scale(1.25); }
+    }
+
+    .chimney-smoke {
+        animation: smokeRise 5.5s ease-out infinite;
+    }
+    .chimney-smoke-2 {
+        animation: smokeRise 5.5s ease-out infinite;
+        animation-delay: -2.7s;
+    }
+
+    @keyframes smokeRise {
+        0%   { opacity: 0; transform: translate(0, 0) scale(0.75); }
+        25%  { opacity: 0.55; }
+        100% { opacity: 0; transform: translate(16px, -46px) scale(1.6); }
+    }
+
+    /* Dual-Layer Falling Snow & Crystal Snowflakes */
+    #snow-canvas-back {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    #snow-canvas-front {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 20;
+    }
+
+    /* Header */
+    header {
+        margin: 56px 0 18px 0;
+        z-index: 10;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+    }
+
+    header h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(32px, 4.6vw, 46px);
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--nordic-red);
+        text-shadow: 0 2px 14px rgba(255, 255, 255, 0.98), 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    header h1 .accent-flake {
+        color: var(--nordic-gold);
+        font-size: 0.72em;
+        vertical-align: middle;
+        margin: 0 10px;
+        display: inline-block;
+        filter: drop-shadow(0 0 6px rgba(189, 147, 72, 0.55));
+    }
+
+    header p {
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--nordic-slate);
+        letter-spacing: 0.35px;
+        text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+    }
+
+    .toolbar {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(166, 28, 40, 0.22);
+        box-shadow: 0 6px 22px rgba(130, 148, 168, 0.16);
+    }
+
+    .deck-count {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--nordic-red);
+    }
+
+    .divider-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--nordic-gold);
+    }
+
+    .tool-btn {
+        background: none;
+        border: none;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--nordic-ink);
+        cursor: pointer;
+        padding: 4px 9px;
+        border-radius: 999px;
+        transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .tool-btn:hover {
+        background: rgba(166, 28, 40, 0.1);
+        color: var(--nordic-red);
+    }
+
+    #status-msg {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--nordic-red);
+        height: 1.3em;
+        display: block;
+        margin-top: 10px;
+        letter-spacing: 0.4px;
+    }
+
+    /* Card Grid */
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+        gap: 24px;
+        padding: 16px 40px 92px 40px;
+        width: 100%;
+        max-width: 1400px;
+        z-index: 10;
+        position: relative;
+    }
+
+    .scene {
+        width: 100%;
+        height: 336px;
+        perspective: 1100px;
+        -webkit-perspective: 1100px;
+    }
+
+    .card {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transition: transform 0.78s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+        -webkit-transform-style: preserve-3d;
+        cursor: pointer;
+    }
+
+    .card.is-flipped {
+        transform: rotateY(180deg);
+        -webkit-transform: rotateY(180deg);
+    }
+
+    .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 22px 20px;
+        text-align: center;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.96);
+        box-shadow:
+            0 12px 30px rgba(124, 144, 166, 0.16),
+            0 2px 6px rgba(124, 144, 166, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+        transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-face::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 12px;
+        border: 1px solid rgba(166, 28, 40, 0.22);
+        pointer-events: none;
+    }
+
+    .card:hover .card-face {
+        background: rgba(255, 255, 255, 0.94);
+        border-color: rgba(166, 28, 40, 0.45);
+        box-shadow:
+            0 16px 36px rgba(166, 28, 40, 0.14),
+            0 0 26px rgba(255, 232, 195, 0.48),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Front: Advent Number Only (1–24) */
+    .card-front {
+        background:
+            radial-gradient(circle at 50% 0%, rgba(201, 42, 53, 0.07) 0%, rgba(255, 255, 255, 0) 62%),
+            var(--glass-front);
+    }
+
+    .card-front::after {
+        content: "❄";
+        position: absolute;
+        top: 18px;
+        font-size: 13px;
+        color: rgba(166, 28, 40, 0.35);
+        pointer-events: none;
+    }
+
+    .card-number {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 76px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--nordic-red);
+        letter-spacing: -1px;
+        text-shadow: 0 2px 12px rgba(166, 28, 40, 0.14);
+        user-select: none;
+    }
+
+    .ribbon-accent {
+        width: 44px;
+        height: 2px;
+        margin-top: 14px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, var(--nordic-red), var(--nordic-gold), var(--nordic-red), transparent);
+        opacity: 0.72;
+    }
+
+    /* Back: English + Mandarin + Pinyin + Dual Voice Audio */
+    .card-back {
+        transform: rotateY(180deg);
+        -webkit-transform: rotateY(180deg);
+        background: var(--glass-back);
+        border: 1px solid rgba(166, 28, 40, 0.32);
+        justify-content: space-between;
+        padding: 22px 20px 18px 20px;
+        overflow-y: auto;
+    }
+
+    .card-back::before {
+        border-color: rgba(189, 147, 72, 0.34);
+    }
+
+    .back-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        gap: 7px;
+    }
+
+    .mandarin-text {
+        font-family: 'Noto Sans SC', sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--nordic-pine);
+        line-height: 1.28;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .pinyin-text {
+        font-size: 13.5px;
+        font-style: italic;
+        letter-spacing: 0.35px;
+        color: var(--nordic-red);
+        opacity: 0.9;
+    }
+
+    .back-divider {
+        width: 48px;
+        height: 1px;
+        margin: 4px 0;
+        background: linear-gradient(90deg, transparent, rgba(166, 28, 40, 0.38), rgba(189, 147, 72, 0.45), transparent);
+    }
+
+    .english-text {
+        font-size: 14px;
+        line-height: 1.42;
+        font-weight: 400;
+        color: var(--nordic-ink);
+        padding: 0 4px;
+    }
+
+    .audio-controls {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        margin-top: 12px;
+        flex-shrink: 0;
+    }
+
+    .audio-replay-button {
+        width: 174px;
+        background: rgba(166, 28, 40, 0.08);
+        border: 1px solid rgba(166, 28, 40, 0.28);
+        color: var(--nordic-red);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        padding: 6px 14px;
+        border-radius: 999px;
+        pointer-events: auto;
+    }
+
+    .audio-replay-button:hover {
+        color: #ffffff;
+        background: var(--nordic-red);
+        border-color: var(--nordic-red);
+        box-shadow: 0 4px 14px rgba(166, 28, 40, 0.28);
+    }
+
+    .audio-replay-button.voice-male {
+        background: rgba(27, 77, 62, 0.08);
+        border-color: rgba(27, 77, 62, 0.28);
+        color: var(--nordic-pine);
+    }
+
+    .audio-replay-button.voice-male:hover {
+        color: #ffffff;
+        background: var(--nordic-pine);
+        border-color: var(--nordic-pine);
+        box-shadow: 0 4px 14px rgba(27, 77, 62, 0.28);
+    }
+
+    .audio-replay-button:active {
+        transform: scale(0.95);
+    }
+
+    @media (max-width: 640px) {
+        .grid-container {
+            padding: 14px 18px 72px 18px;
+            gap: 18px;
+        }
+        header { margin-top: 44px; }
+        .top-garland { height: 115px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bokeh, .twinkle, .bauble-sway, .bauble-sway-alt, .chimney-smoke, .chimney-smoke-2 {
+            animation: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Cozy Ambient Gold & Cranberry Bokeh -->
+    <div class="nordic-backdrop" aria-hidden="true">
+        <div class="bokeh bokeh-gold-1"></div>
+        <div class="bokeh bokeh-red-1"></div>
+        <div class="bokeh bokeh-red-2"></div>
+        <div class="bokeh bokeh-gold-2"></div>
+    </div>
+
+    <!-- Top Frosted Pine & Nordic Red Bauble Corner Swags -->
+    <svg class="top-garland" viewBox="0 0 1440 165" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs>
+            <radialGradient id="redBauble" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ef6b73"/>
+                <stop offset="45%" stop-color="#b81d2a"/>
+                <stop offset="100%" stop-color="#6e0e17"/>
+            </radialGradient>
+            <radialGradient id="goldBauble" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fff4cf"/>
+                <stop offset="50%" stop-color="#cfa355"/>
+                <stop offset="100%" stop-color="#8a6423"/>
+            </radialGradient>
+            <linearGradient id="frostedBough" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2c5e4d" stop-opacity="0.85"/>
+                <stop offset="65%" stop-color="#6a9084" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Left frosted evergreen corner sprig with red berries & hanging baubles -->
+        <g>
+            <path d="M-10,-8 Q95,48 240,18 Q135,16 40,-10 Z" fill="url(#frostedBough)"/>
+            <path d="M-10,12 Q82,78 188,62 Q102,48 22,-5 Z" fill="url(#frostedBough)" opacity="0.85"/>
+            <circle cx="52" cy="24" r="4.5" fill="#b81d2a"/>
+            <circle cx="62" cy="30" r="4" fill="#d62d3a"/>
+            <circle cx="44" cy="33" r="3.8" fill="#991520"/>
+            <circle cx="145" cy="36" r="4.2" fill="#b81d2a"/>
+            <circle cx="154" cy="42" r="3.6" fill="#d62d3a"/>
+            <g class="bauble-sway">
+                <line x1="92" y1="34" x2="92" y2="96" stroke="#c2994b" stroke-width="1.2"/>
+                <rect x="87" y="92" width="10" height="6" rx="1.5" fill="#d4b06a"/>
+                <circle cx="92" cy="114" r="17" fill="url(#redBauble)"/>
+                <path d="M84,106 Q88,101 94,102" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="bauble-sway-alt">
+                <line x1="178" y1="26" x2="178" y2="68" stroke="#c2994b" stroke-width="1.1"/>
+                <rect x="174" y="65" width="8" height="5" rx="1" fill="#d4b06a"/>
+                <circle cx="178" cy="80" r="11.5" fill="url(#goldBauble)"/>
+            </g>
+        </g>
+
+        <!-- Right frosted evergreen corner sprig with red berries & hanging baubles -->
+        <g>
+            <path d="M1450,-8 Q1345,48 1200,18 Q1305,16 1400,-10 Z" fill="url(#frostedBough)"/>
+            <path d="M1450,12 Q1358,78 1252,62 Q1338,48 1418,-5 Z" fill="url(#frostedBough)" opacity="0.85"/>
+            <circle cx="1388" cy="24" r="4.5" fill="#b81d2a"/>
+            <circle cx="1378" cy="30" r="4" fill="#d62d3a"/>
+            <circle cx="1396" cy="33" r="3.8" fill="#991520"/>
+            <circle cx="1295" cy="36" r="4.2" fill="#b81d2a"/>
+            <circle cx="1286" cy="42" r="3.6" fill="#d62d3a"/>
+            <g class="bauble-sway-alt">
+                <line x1="1348" y1="34" x2="1348" y2="96" stroke="#c2994b" stroke-width="1.2"/>
+                <rect x="1343" y="92" width="10" height="6" rx="1.5" fill="#d4b06a"/>
+                <circle cx="1348" cy="114" r="17" fill="url(#redBauble)"/>
+                <path d="M1340,106 Q1344,101 1350,102" stroke="rgba(255,255,255,0.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="bauble-sway">
+                <line x1="1262" y1="26" x2="1262" y2="68" stroke="#c2994b" stroke-width="1.1"/>
+                <rect x="1258" y="65" width="8" height="5" rx="1" fill="#d4b06a"/>
+                <circle cx="1262" cy="80" r="11.5" fill="url(#goldBauble)"/>
+            </g>
+        </g>
+    </svg>
+
+    <!-- Bottom Snowy Nordic Horizon with Frosted Pines, Red Baubles & Falu-Red Cottage -->
+    <svg class="nordic-landscape" viewBox="0 0 1440 350" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="snowHillBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e8eff6" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.98"/>
+            </linearGradient>
+            <linearGradient id="snowHillFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.97"/>
+                <stop offset="100%" stop-color="#fdf7f4" stop-opacity="1"/>
+            </linearGradient>
+            <linearGradient id="frostedPine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="42%" stop-color="#dbe6ee" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#b9cddb" stop-opacity="0.78"/>
+            </linearGradient>
+            <radialGradient id="fairyGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8dc" stop-opacity="1"/>
+                <stop offset="40%" stop-color="#f0c874" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#f0c874" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff9ea4" stop-opacity="1"/>
+                <stop offset="45%" stop-color="#c92a35" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#c92a35" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="windowGlow" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#fff4c4"/>
+                <stop offset="65%" stop-color="#f5ba58"/>
+                <stop offset="100%" stop-color="#d9872b"/>
+            </radialGradient>
+        </defs>
+
+        <!-- Distant snowy hill -->
+        <path d="M0,235 Q280,152 560,214 T1120,198 T1440,225 L1440,350 L0,350 Z" fill="url(#snowHillBack)"/>
+
+        <!-- Left cluster of snow-dusted Scandinavian spruces -->
+        <g fill="url(#frostedPine)">
+            <polygon points="75,92 34,218 116,218"/>
+            <polygon points="75,134 22,258 128,258"/>
+            <polygon points="154,126 118,236 190,236"/>
+            <polygon points="154,164 110,268 198,268"/>
+            <polygon points="228,166 198,252 258,252"/>
+        </g>
+
+        <!-- Traditional Swedish Falu-Red Christmas Cottage (Stuga) on the right snowdrift -->
+        <g transform="translate(1095, 166)">
+            <circle class="chimney-smoke" cx="72" cy="-6" r="8" fill="#ffffff" opacity="0.5"/>
+            <circle class="chimney-smoke-2" cx="76" cy="-14" r="10" fill="#ffffff" opacity="0.4"/>
+            <rect x="64" y="-4" width="14" height="30" fill="#7c2328" rx="1"/>
+            <path d="M62,-4 Q71,-10 80,-4 Z" fill="#ffffff"/>
+            <rect x="12" y="34" width="84" height="58" fill="#9e1f28"/>
+            <rect x="12" y="34" width="4.5" height="58" fill="#ffffff"/>
+            <rect x="91.5" y="34" width="4.5" height="58" fill="#ffffff"/>
+            <polygon points="54,2 4,38 104,38" fill="#8c1922"/>
+            <path d="M-2,40 L54,-2 L110,40 L103,45 L54,8 L5,45 Z" fill="#ffffff"/>
+            <rect x="26" y="48" width="18" height="18" fill="url(#windowGlow)" stroke="#ffffff" stroke-width="2.2" rx="1"/>
+            <line x1="35" y1="48" x2="35" y2="66" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="26" y1="57" x2="44" y2="57" stroke="#ffffff" stroke-width="1.6"/>
+
+            <rect x="64" y="48" width="18" height="18" fill="url(#windowGlow)" stroke="#ffffff" stroke-width="2.2" rx="1"/>
+            <line x1="73" y1="48" x2="73" y2="66" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="64" y1="57" x2="82" y2="57" stroke="#ffffff" stroke-width="1.6"/>
+
+            <circle cx="54" cy="24" r="5" fill="none" stroke="#1b4d3e" stroke-width="2.4"/>
+            <circle cx="54" cy="29" r="1.8" fill="#d62d3a"/>
+        </g>
+
+        <!-- Right cluster of snow-dusted Scandinavian spruces -->
+        <g fill="url(#frostedPine)">
+            <polygon points="1245,148 1214,248 1276,248"/>
+            <polygon points="1308,112 1270,228 1346,228"/>
+            <polygon points="1308,154 1260,266 1356,266"/>
+            <polygon points="1382,86 1338,214 1426,214"/>
+            <polygon points="1382,130 1328,262 1436,262"/>
+        </g>
+
+        <!-- Warm twinkling gold lights & festive red Christmas baubles on the pines -->
+        <g>
+            <circle class="twinkle" cx="75" cy="148" r="8" fill="url(#fairyGlow)"/>
+            <circle class="twinkle twinkle-delay-1" cx="56" cy="198" r="7" fill="url(#redGlow)"/>
+            <circle class="twinkle twinkle-delay-2" cx="95" cy="214" r="6.5" fill="url(#fairyGlow)"/>
+            <circle cx="78" cy="184" r="4" fill="#c92a35"/>
+            <circle cx="48" cy="230" r="3.8" fill="#b81d2a"/>
+
+            <circle class="twinkle twinkle-delay-3" cx="154" cy="182" r="7.5" fill="url(#fairyGlow)"/>
+            <circle class="twinkle twinkle-delay-1" cx="138" cy="224" r="6.5" fill="url(#redGlow)"/>
+            <circle cx="168" cy="216" r="3.8" fill="#c92a35"/>
+
+            <circle class="twinkle twinkle-delay-2" cx="1308" cy="168" r="8" fill="url(#fairyGlow)"/>
+            <circle class="twinkle" cx="1288" cy="214" r="6.5" fill="url(#redGlow)"/>
+            <circle cx="1322" cy="202" r="4" fill="#c92a35"/>
+            <circle class="twinkle twinkle-delay-3" cx="1382" cy="142" r="8.5" fill="url(#fairyGlow)"/>
+            <circle class="twinkle twinkle-delay-1" cx="1358" cy="194" r="7" fill="url(#redGlow)"/>
+            <circle class="twinkle twinkle-delay-2" cx="1402" cy="212" r="6.5" fill="url(#fairyGlow)"/>
+            <circle cx="1382" cy="224" r="4.2" fill="#b81d2a"/>
+        </g>
+
+        <!-- Foreground smooth white snowdrift -->
+        <path d="M0,270 Q360,220 720,268 T1440,254 L1440,350 L0,350 Z" fill="url(#snowHillFront)"/>
+    </svg>
+
+    <!-- Multi-depth falling snow & crystalline snowflakes -->
+    <canvas id="snow-canvas-back" aria-hidden="true"></canvas>
+    <canvas id="snow-canvas-front" aria-hidden="true"></canvas>
+
+    <header>
+        <h1><span class="accent-flake">❄</span> Phenix Julkalender <span class="accent-flake">❄</span></h1>
+        <p>Tap any number 1–24 to reveal English, Mandarin & pronunciation.</p>
+        <div class="toolbar">
+            <span class="deck-count" id="deck-count">24 Cards</span>
+            <span class="divider-dot"></span>
+            <button class="tool-btn" id="close-all-btn" type="button">✦ Close All</button>
+        </div>
+        <span id="status-msg"></span>
+    </header>
+
+    <div class="grid-container" id="grid-container"></div>
+
+<script>
+    const notes = [
+        { zh: "牌", py: "(pái)", en: "card/cards" },
+        { zh: "洗牌", py: "(xǐ pái)", en: "shuffle cards \"wash cards\"" },
+        { zh: "大盲", py: "(dà máng)", en: "big blind" },
+        { zh: "小盲", py: "(xiǎo máng)", en: "small blind" },
+        { zh: "偷鸡", py: "(tōu jī)", en: "bluff/“steal chicken”" },
+        { zh: "偷盲", py: "(tōu máng)", en: "steal blinds" },
+        { zh: "你好", py: "(nǐ hǎo)", en: "hello" },
+        { zh: "好牌", py: "(hǎo pái)", en: "good hand/good cards/good card" },
+        { zh: "一", py: "(yī)", en: "one/a/single" },
+        { zh: "五", py: "(wǔ)", en: "five" },
+        { zh: "百", py: "(bǎi)", en: "hundred (dvs add number before ex 100 = 一百 yībǎi, 500 = 五百 wǔbǎi)" },
+        { zh: "千", py: "(qiān)", en: "thousand (dvs add number before ex 1000 = 一千 yīqiān, 5000 = 五千 wǔqiān)" },
+        { zh: "順子", py: "(shùnzi)", en: "straight", hideMaleVoice: true },
+        { zh: "一次", py: "(yī cì)", en: "one time" },
+        { zh: "下次", py: "(xià cì)", en: "next time" },
+        { zh: "对", py: "(duì)", en: "right/correct/yes" },
+        { zh: "一对", py: "(yī duì)", en: "a pair (add cards after ex 一对八 yī duì bā a pair of eights)" },
+        { zh: "什么?", py: "(shénme)?", en: "what?" },
+        { zh: "多少?", py: "(duō shǎo)?", en: "how many/much?" },
+        { zh: "加油", py: "(jiāyóu)", en: "good luck/go!go! encouraging/“refuel”" },
+        { zh: "漂亮", py: "(piàoliang)", en: "pretty/beautiful/good-looking" },
+        { zh: "幸运", py: "(xìngyùn)", en: "lucky/fortunate/good luck" },
+        { zh: "运气真好！", py: "(yùnqì zhēn hǎo!)", en: "so lucky!" },
+        { zh: "我赢", py: "(wǒ yíng)", en: "I win" }
+    ];
+
+    const gridContainer = document.getElementById('grid-container');
+    const statusMsg = document.getElementById('status-msg');
+    const closeAllBtn = document.getElementById('close-all-btn');
+    const deckCount = document.getElementById('deck-count');
+
+    /* =====================================================================
+       Dual Mandarin Voice Resolver (Female + Male with Fallback Pitch)
+       ===================================================================== */
+    const FEMALE_VOICE_RE = /female|woman|ting-?ting|xiaoxiao|xiaoyi|xiaohan|xiaomeng|xiaomo|xiaoqiu|xiaorui|xiaoshuang|xiaoxuan|xiaoyan|xiaoyou|xiaozhen|huihui|yaoyao|lili|meijia|yating|hsiaochen|hsiaoyu|zhiyu|yu-?shu|google\s*普通话/i;
+    const MALE_VOICE_RE = /\bmale\b|\bman\b|kangkang|yunxi|yunjian|yunyang|yunfeng|yunhao|yunxia|yunye|yunze|yunjie|danny|zhiwei|binbin|rocko|reed|eddy/i;
+
+    let cachedVoices = { female: null, male: null, distinctPair: false };
+
+    function resolveMandarinVoices() {
+        if (!('speechSynthesis' in window)) return cachedVoices;
+
+        const all = window.speechSynthesis.getVoices();
+        if (!all.length) return cachedVoices;
+
+        // Prefer Mainland Mandarin (zh-CN / cmn), then Taiwan Mandarin (zh-TW), avoiding Cantonese (zh-HK / yue) unless nothing else exists
+        const cnVoices = all.filter(v => /^zh[-_]cn\b|^cmn[-_]hans/i.test(v.lang));
+        const twVoices = all.filter(v => /^zh[-_]tw\b|^cmn[-_]hant/i.test(v.lang));
+        const otherMandarin = all.filter(v => /^zh\b|^cmn/i.test(v.lang) && !/hk|mo|yue|cantonese/i.test(v.lang + ' ' + v.name));
+        const pool = [...new Set([...cnVoices, ...twVoices, ...otherMandarin])];
+
+        if (!pool.length) return cachedVoices;
+
+        const femaleMatch = pool.find(v => FEMALE_VOICE_RE.test(v.name));
+        const maleMatch = pool.find(v => MALE_VOICE_RE.test(v.name) && v !== femaleMatch);
+
+        const female = femaleMatch || pool.find(v => v !== maleMatch) || pool[0];
+        const male = maleMatch || pool.find(v => v !== female) || female;
+
+        cachedVoices = {
+            female,
+            male,
+            distinctPair: Boolean(female && male && female !== male)
+        };
+        return cachedVoices;
+    }
+
+    if ('speechSynthesis' in window) {
+        resolveMandarinVoices();
+        window.speechSynthesis.addEventListener('voiceschanged', resolveMandarinVoices);
+    }
+
+    const speakMandarin = (text, gender = 'female') => {
+        if (!('speechSynthesis' in window)) {
+            statusMsg.innerText = "Audio not supported in this browser";
+            return;
+        }
+
+        const voices = resolveMandarinVoices();
+        const isFemale = gender === 'female';
+        const chosenVoice = isFemale ? voices.female : voices.male;
+
+        statusMsg.innerText = isFemale
+            ? "❄ Speaking Mandarin (Female Voice)..."
+            : "❄ Speaking Mandarin (Male Voice)...";
+
+        window.speechSynthesis.cancel();
+
+        const cleanSpeech = text.replace(/\s*\/\s*/g, '，');
+        const utterance = new SpeechSynthesisUtterance(cleanSpeech);
+        utterance.lang = chosenVoice ? chosenVoice.lang : 'zh-CN';
+
+        if (chosenVoice) {
+            utterance.voice = chosenVoice;
+        }
+
+        // If the browser/OS has two distinct voices, use natural pitch (1.0).
+        // If only one Mandarin voice is available, differentiate clearly with pitch.
+        if (!voices.distinctPair) {
+            utterance.pitch = isFemale ? 1.15 : 0.78;
+            utterance.rate = isFemale ? 1.0 : 0.96;
+        } else {
+            // Ensure subtle differentiation even if both OS voices share the same gender
+            const femaleLooksMale = isFemale && chosenVoice && MALE_VOICE_RE.test(chosenVoice.name);
+            const maleLooksFemale = !isFemale && chosenVoice && FEMALE_VOICE_RE.test(chosenVoice.name);
+            utterance.pitch = femaleLooksMale ? 1.18 : (maleLooksFemale ? 0.8 : 1.0);
+        }
+
+        utterance.onend = () => {
+            statusMsg.innerText = "✓ Done";
+            setTimeout(() => { statusMsg.innerText = ""; }, 1000);
+        };
+        utterance.onerror = () => {
+            statusMsg.innerText = "";
+        };
+
+        window.speechSynthesis.speak(utterance);
+    };
+
+    function renderDeck() {
+        gridContainer.innerHTML = '';
+        deckCount.textContent = `${notes.length} Cards`;
+
+        notes.forEach((cardData, index) => {
+            const scene = document.createElement('div');
+            scene.classList.add('scene');
+
+            const card = document.createElement('div');
+            card.classList.add('card');
+
+            /* FRONT: Numbers 1–24 only */
+            const front = document.createElement('div');
+            front.classList.add('card-face', 'card-front');
+
+            const numDiv = document.createElement('div');
+            numDiv.classList.add('card-number');
+            numDiv.textContent = index + 1;
+            front.appendChild(numDiv);
+
+            const ribbon = document.createElement('div');
+            ribbon.classList.add('ribbon-accent');
+            front.appendChild(ribbon);
+
+            /* BACK: All text (Mandarin + Pinyin + English) + Voices */
+            const back = document.createElement('div');
+            back.classList.add('card-face', 'card-back');
+
+            const backContent = document.createElement('div');
+            backContent.classList.add('back-content');
+
+            const zhDiv = document.createElement('div');
+            zhDiv.classList.add('mandarin-text');
+            zhDiv.textContent = cardData.zh;
+            backContent.appendChild(zhDiv);
+
+            const pyDiv = document.createElement('div');
+            pyDiv.classList.add('pinyin-text');
+            pyDiv.textContent = cardData.py;
+            backContent.appendChild(pyDiv);
+
+            const divider = document.createElement('div');
+            divider.classList.add('back-divider');
+            backContent.appendChild(divider);
+
+            const enDiv = document.createElement('div');
+            enDiv.classList.add('english-text');
+            enDiv.textContent = cardData.en;
+            backContent.appendChild(enDiv);
+
+            back.appendChild(backContent);
+
+            const audioControls = document.createElement('div');
+            audioControls.classList.add('audio-controls');
+
+            const femaleVoiceBtn = document.createElement('button');
+            femaleVoiceBtn.classList.add('audio-replay-button', 'voice-female');
+            femaleVoiceBtn.type = 'button';
+            femaleVoiceBtn.textContent = '🔊 Female Voice';
+            femaleVoiceBtn.title = 'Hear Mandarin pronunciation (Female voice)';
+            femaleVoiceBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                speakMandarin(cardData.zh, 'female');
+            });
+            audioControls.appendChild(femaleVoiceBtn);
+
+            if (!cardData.hideMaleVoice) {
+                const maleVoiceBtn = document.createElement('button');
+                maleVoiceBtn.classList.add('audio-replay-button', 'voice-male');
+                maleVoiceBtn.type = 'button';
+                maleVoiceBtn.textContent = '🔊 Male Voice';
+                maleVoiceBtn.title = 'Hear Mandarin pronunciation (Male voice)';
+                maleVoiceBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    speakMandarin(cardData.zh, 'male');
+                });
+                audioControls.appendChild(maleVoiceBtn);
+            }
+
+            back.appendChild(audioControls);
+
+            card.addEventListener('click', () => {
+                card.classList.toggle('is-flipped');
+                if (card.classList.contains('is-flipped')) {
+                    speakMandarin(cardData.zh, 'female');
+                }
+            });
+
+            card.appendChild(front);
+            card.appendChild(back);
+            scene.appendChild(card);
+            gridContainer.appendChild(scene);
+        });
+    }
+
+    closeAllBtn.addEventListener('click', () => {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        statusMsg.innerText = "";
+        document.querySelectorAll('.card.is-flipped').forEach((el) => {
+            el.classList.remove('is-flipped');
+        });
+    });
+
+    renderDeck();
+
+    /* =====================================================================
+       Magical White Nordic Snowfall & Rotating 6-Point Crystal Snowflakes
+       ===================================================================== */
+    (() => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) return;
+
+        const backCanvas = document.getElementById('snow-canvas-back');
+        const frontCanvas = document.getElementById('snow-canvas-front');
+        const bCtx = backCanvas.getContext('2d');
+        const fCtx = frontCanvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            [backCanvas, frontCanvas].forEach((canvas) => {
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+            });
+            bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        const rand = (min, max) => Math.random() * (max - min) + min;
+
+        const softFlakes = Array.from({ length: 105 }, () => {
+            const roll = Math.random();
+            return {
+                x: rand(0, width),
+                y: rand(0, height),
+                r: rand(1.6, 4.6),
+                vy: rand(0.35, 1.15),
+                vx: rand(-0.25, 0.25),
+                swayAmp: rand(0.25, 0.85),
+                swaySpeed: rand(0.008, 0.022),
+                phase: rand(0, Math.PI * 2),
+                opacity: rand(0.55, 0.96),
+                tint: roll < 0.12 ? 'gold' : (roll < 0.17 ? 'red' : 'snow')
+            };
+        });
+
+        function createCrystal(isForeground) {
+            return {
+                x: rand(0, width),
+                y: rand(0, height),
+                size: isForeground ? rand(9, 16) : rand(6, 12),
+                vy: isForeground ? rand(0.55, 1.1) : rand(0.35, 0.78),
+                swayAmp: rand(0.3, 0.9),
+                swaySpeed: rand(0.007, 0.018),
+                phase: rand(0, Math.PI * 2),
+                angle: rand(0, Math.PI * 2),
+                spin: rand(-0.012, 0.012),
+                opacity: isForeground ? rand(0.45, 0.75) : rand(0.58, 0.92),
+                branchesStyle: Math.random() < 0.5 ? 1 : 2
+            };
+        }
+
+        const backCrystals = Array.from({ length: 30 }, () => createCrystal(false));
+        const frontCrystals = Array.from({ length: 15 }, () => createCrystal(true));
+
+        function drawCrystal(ctx, c) {
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.angle);
+            ctx.globalAlpha = c.opacity;
+
+            ctx.shadowColor = 'rgba(130, 160, 190, 0.52)';
+            ctx.shadowBlur = 5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = c.size > 11 ? 1.35 : 1.05;
+            ctx.lineCap = 'round';
+
+            const r = c.size;
+            for (let i = 0; i < 6; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -r);
+
+                const b1 = r * 0.45;
+                const s1 = r * 0.28;
+                ctx.moveTo(0, -b1);
+                ctx.lineTo(-s1 * 0.72, -b1 - s1 * 0.72);
+                ctx.moveTo(0, -b1);
+                ctx.lineTo(s1 * 0.72, -b1 - s1 * 0.72);
+
+                const b2 = r * 0.74;
+                const s2 = r * 0.22;
+                ctx.moveTo(0, -b2);
+                ctx.lineTo(-s2 * 0.7, -b2 - s2 * 0.7);
+                ctx.moveTo(0, -b2);
+                ctx.lineTo(s2 * 0.7, -b2 - s2 * 0.7);
+
+                if (c.branchesStyle === 2) {
+                    ctx.moveTo(0, -r * 0.24);
+                    ctx.lineTo(r * 0.14, -r * 0.18);
+                }
+
+                ctx.stroke();
+                ctx.rotate(Math.PI / 3);
+            }
+
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.max(1.1, r * 0.12), 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function updateAndWrap(p, margin) {
+            p.phase += p.swaySpeed;
+            p.y += p.vy;
+            p.x += Math.sin(p.phase) * p.swayAmp + (p.vx || 0);
+            if (p.spin !== undefined) p.angle += p.spin;
+
+            if (p.y > height + margin) {
+                p.y = -margin;
+                p.x = rand(0, width);
+            }
+            if (p.x > width + margin) p.x = -margin;
+            if (p.x < -margin) p.x = width + margin;
+        }
+
+        function animate() {
+            bCtx.clearRect(0, 0, width, height);
+            fCtx.clearRect(0, 0, width, height);
+
+            for (const f of softFlakes) {
+                updateAndWrap(f, 10);
+                bCtx.save();
+                bCtx.globalAlpha = f.opacity;
+                if (f.tint === 'gold') {
+                    const grad = bCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.9);
+                    grad.addColorStop(0, 'rgba(255, 248, 224, 1)');
+                    grad.addColorStop(0.55, 'rgba(232, 194, 118, 0.55)');
+                    grad.addColorStop(1, 'rgba(232, 194, 118, 0)');
+                    bCtx.fillStyle = grad;
+                    bCtx.beginPath();
+                    bCtx.arc(f.x, f.y, f.r * 1.9, 0, Math.PI * 2);
+                    bCtx.fill();
+                } else if (f.tint === 'red') {
+                    const grad = bCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.8);
+                    grad.addColorStop(0, 'rgba(255, 224, 226, 0.95)');
+                    grad.addColorStop(0.55, 'rgba(204, 48, 60, 0.42)');
+                    grad.addColorStop(1, 'rgba(204, 48, 60, 0)');
+                    bCtx.fillStyle = grad;
+                    bCtx.beginPath();
+                    bCtx.arc(f.x, f.y, f.r * 1.8, 0, Math.PI * 2);
+                    bCtx.fill();
+                } else {
+                    bCtx.shadowColor = 'rgba(145, 174, 200, 0.45)';
+                    bCtx.shadowBlur = 4;
+                    bCtx.fillStyle = '#ffffff';
+                    bCtx.beginPath();
+                    bCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    bCtx.fill();
+                }
+                bCtx.restore();
+            }
+
+            for (const c of backCrystals) {
+                updateAndWrap(c, 22);
+                drawCrystal(bCtx, c);
+            }
+
+            for (const c of frontCrystals) {
+                updateAndWrap(c, 26);
+                drawCrystal(fCtx, c);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+    })();
+</script>
+</body>
+</html>
